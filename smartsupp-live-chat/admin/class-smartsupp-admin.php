@@ -17,6 +17,8 @@ class Smartsupp_Admin {
 
 	const OPTION_NAME = 'smartsupp';
 
+	const REGISTER_URL = 'https://www.smartsupp.com/?utm_source=Wordpress&utm_medium=integration&utm_campaign=link';
+
 	/**
 	 * @var $this
 	 */
@@ -58,8 +60,8 @@ class Smartsupp_Admin {
 		global $wp_version;
 
 		$checks = array(
-			'Your Wordpress version is not compatible with Smartsupp plugin which requires at least version 3.0. Please update your Wordpress or insert Smartsupp chat code into your website manually (you will find the chat code in the email we have sent you upon registration)' => version_compare( $wp_version, '3.0', '<' ),
-			'This plugin requires at least PHP version 5.3.2, your version: ' . PHP_VERSION . '. Please ask your hosting company to bring your PHP version up to date.' => version_compare( PHP_VERSION, '5.3.2', '<' ),
+			'Your Wordpress version is not compatible with Smartsupp plugin which requires at least version 4.7. Please update your Wordpress or insert Smartsupp chat code into your website manually (you will find the chat code in the email we have sent you upon registration)' => version_compare( $wp_version, '4.7', '<' ),
+			'This plugin requires at least PHP version 5.6, your version: ' . PHP_VERSION . '. Please ask your hosting company to bring your PHP version up to date.' => version_compare( PHP_VERSION, '5.6', '<' ),
 			'This plugin requires PHP extension \'curl\' installed and enbaled.' => ! function_exists( 'curl_init' ),
 			'This plugin requires PHP extension \'json\' installed and enbaled.' => ! function_exists( 'json_decode' ),
 		);
@@ -118,7 +120,6 @@ class Smartsupp_Admin {
 		$action     = sanitize_text_field( wp_unslash( $_GET['ssaction'] ) );
 		switch ( $action ) {
 			case 'login':
-			case 'register':
                 if ( ! isset( $_POST['email'] ) || ! isset( $_POST['password'] ) ) {
                     return;
                 }
@@ -136,7 +137,7 @@ class Smartsupp_Admin {
 					'platform'         => 'WP ' . get_bloginfo( 'version' ),
 				);
 				try {
-					$response = $formAction === 'login' ? $api->login( $data ) : $api->create( $data + array( 'partnerKey' => 'k717wrqdi5' ) );
+					$response = $api->login( $data );
 
 					if ( isset( $response['error'] ) ) {
 						$message = $response['message'];
@@ -342,7 +343,7 @@ class Smartsupp_Admin {
 		if ( empty( $_GET['page'] ) || $_GET['page'] !== $this->plugin_slug ) {
 			return;
 		}
-		wp_enqueue_style( 'smartsupp-admin-fonts', 'https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap', array(), null );
-		wp_enqueue_style( 'smartsupp-admin', esc_url( plugins_url( 'assets/style.css', dirname( __FILE__ ) ) ), array(), null );
+		wp_enqueue_style( 'smartsupp-admin-fonts', 'https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap', array(), Smartsupp::VERSION );
+		wp_enqueue_style( 'smartsupp-admin', esc_url( plugins_url( 'assets/style.css', dirname( __FILE__ ) ) ), array(), Smartsupp::VERSION );
 	}
 }

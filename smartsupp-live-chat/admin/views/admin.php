@@ -1,23 +1,14 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 $smartsuppLiveChatPluginUrl = plugins_url( '', dirname( __DIR__ ) );
 
 ?>
 <div class="wrap" id="content">
 	<?php if ( $options['active'] ) { ?>
-		<div class="alert alert-warning gift">
-			<img src="<?php echo esc_url( $smartsuppLiveChatPluginUrl ); ?>/images/gift.svg" alt="Gift icon">
-			<span>
-				<?php
-				printf(
-					/* translators: %1$s and %2$s are opening and closing anchor tags */
-					esc_html__( 'Give us review on Wordpress.org and get 10€. %1$sRead more%2$s', 'smartsupp-live-chat' ),
-					'<a href="https://www.smartsupp.com/help/give-us-review-wordpress-org/" target="_blank">',
-					'</a>'
-				);
-				?>
-			</span>
-		</div>
 		<div class="active">
 			<header class="header">
 				<img src="<?php echo esc_url( $smartsuppLiveChatPluginUrl ); ?>/images/logo.png" alt="smartsupp logo" class="header__logo" />
@@ -118,11 +109,11 @@ $smartsuppLiveChatPluginUrl = plugins_url( '', dirname( __DIR__ ) );
 				<img src="<?php echo esc_url( $smartsuppLiveChatPluginUrl ); ?>/images/logo.png" alt="smartsupp logo" class="header__logo" />
 				<nav class="hide--up-md">
 					<div class="header-user">
-						<span class="header-user__email" data-toggle-form data-multitext data-register="<?php esc_attr_e( 'Already have an account?', 'smartsupp-live-chat' ); ?>" data-login="<?php esc_attr_e( 'Not a Smartsupp user yet?', 'smartsupp-live-chat' ); ?>">
-							<?php echo esc_html( $formAction === 'login' ? __( 'Not a Smartsupp user yet?', 'smartsupp-live-chat' ) : __( 'Already have an account?', 'smartsupp-live-chat' ) ); ?>
+						<span class="header-user__email">
+							<?php esc_html_e( 'Not a Smartsupp user yet?', 'smartsupp-live-chat' ); ?>
 						</span>
-						<a href="javascript: void(0);" class="btn btn--sm" data-toggle-form data-multitext data-register="<?php esc_attr_e( 'Log in', 'smartsupp-live-chat' ); ?>" data-login="<?php esc_attr_e( 'Create a free account', 'smartsupp-live-chat' ); ?>">
-							<?php echo esc_html( $formAction === 'login' ? __( 'Create a free account', 'smartsupp-live-chat' ) : __( 'Log in', 'smartsupp-live-chat' ) ); ?>
+						<a href="<?php echo esc_url( Smartsupp_Admin::REGISTER_URL ); ?>" target="_blank" rel="noopener" class="btn btn--sm">
+							<?php esc_html_e( 'Create a free account', 'smartsupp-live-chat' ); ?>
 						</a>
 					</div>
 				</nav>
@@ -136,23 +127,13 @@ $smartsuppLiveChatPluginUrl = plugins_url( '', dirname( __DIR__ ) );
 			<main class="main" role="main" id="connect">
 				<div class="main__left">
 					<div class="main-form">
-						<h1 class="main-form__h1" data-multitext data-login="<?php esc_attr_e( 'Log in', 'smartsupp-live-chat' ); ?>" data-register="<?php esc_attr_e( 'Create a free account', 'smartsupp-live-chat' ); ?>">
-							<?php echo esc_html( $formAction === 'login' ? __( 'Log in', 'smartsupp-live-chat' ) : __( 'Create a free account', 'smartsupp-live-chat' ) ); ?>
+						<h1 class="main-form__h1">
+							<?php esc_html_e( 'Log in', 'smartsupp-live-chat' ); ?>
 						</h1>
-						<p class="main-form__top-text<?php
-						if ( $formAction ) {
-							echo ' js-' . esc_attr( $formAction ) . '-form';
-						}
-						?>" data-toggle-class>
+						<p class="main-form__top-text js-login-form">
 							<?php esc_html_e( 'Start personal conversation with your visitors today.', 'smartsupp-live-chat' ); ?>
 						</p>
-						<form action="" method="post" id="signUpForm" class="form-horizontal<?php
-						if ( $formAction ) {
-							echo ' js-' . esc_attr( $formAction ) . '-form';
-						} else {
-							echo ' js-register-form';
-						}
-						?>" data-toggle-class autocomplete="off">
+						<form action="" method="post" id="signUpForm" class="form-horizontal js-login-form" autocomplete="off">
 							<div class="alerts">
 								<?php if ( $message ) { ?>
 									<div class="alert alert-danger js-clear">
@@ -164,16 +145,10 @@ $smartsuppLiveChatPluginUrl = plugins_url( '', dirname( __DIR__ ) );
 							<input type="email" class="input" placeholder="<?php esc_attr_e( 'Email:', 'smartsupp-live-chat' ); ?>" name="email" id="frm-signUp-form-email" required="" value="<?php echo isset( $email ) ? esc_attr( $email ) : ''; ?>">
 							<input type="password" class="input" placeholder="<?php esc_attr_e( 'Password:', 'smartsupp-live-chat' ); ?>" name="password" autocomplete="off" id="frm-signUp-form-password" required="">
 							<div class="loader"></div>
-							<button type="submit" name="_submit" class="btn btn--primary btn--arrow btn--all-width" data-multitext data-login="<?php esc_attr_e( 'Log in', 'smartsupp-live-chat' ); ?>" data-register="<?php esc_attr_e( 'Create a free account', 'smartsupp-live-chat' ); ?>">
-								<?php echo esc_html( $formAction === 'login' ? __( 'Log in', 'smartsupp-live-chat' ) : __( 'Create a free account', 'smartsupp-live-chat' ) ); ?>
+							<button type="submit" name="_submit" class="btn btn--primary btn--arrow btn--all-width">
+								<?php esc_html_e( 'Log in', 'smartsupp-live-chat' ); ?>
 							</button>
-							<p class="main-form__bottom-text<?php
-							if ( $formAction ) {
-								echo ' js-' . esc_attr( $formAction ) . '-form';
-							} else {
-								echo ' js-register-form';
-							}
-							?>" data-toggle-class>
+							<p class="main-form__bottom-text js-login-form">
 								<span class="js-login">
 									<?php
 									printf(
@@ -184,14 +159,13 @@ $smartsuppLiveChatPluginUrl = plugins_url( '', dirname( __DIR__ ) );
 									);
 									?>
 								</span>
-								<span class="js-register">
+								<br>
+								<span class="js-login">
 									<?php
 									printf(
-										/* translators: %1$s, %2$s, %3$s, %4$s are opening and closing anchor tags */
-										esc_html__( 'By signing up, you agree with %1$sTerms%2$s and %3$sDPA%4$s', 'smartsupp-live-chat' ),
-										'<a href="https://help.smartsupp.com/en_US/privacy-legal/terms" target="_blank">',
-										'</a>',
-										'<a href="https://help.smartsupp.com/en_US/privacy-legal/dpa" target="_blank">',
+										/* translators: %1$s and %2$s are opening and closing anchor tags */
+										esc_html__( 'Not a Smartsupp user yet? %1$sCreate a free account%2$s', 'smartsupp-live-chat' ),
+										'<a href="' . esc_url( Smartsupp_Admin::REGISTER_URL ) . '" target="_blank" rel="noopener">',
 										'</a>'
 									);
 									?>
@@ -219,4 +193,4 @@ $smartsuppLiveChatPluginUrl = plugins_url( '', dirname( __DIR__ ) );
 
 </div>
 
-<?php wp_enqueue_script('smartsuppLiveChatPluginAdminScript', esc_url( $smartsuppLiveChatPluginUrl ) . '/assets/script.js' ); ?>
+<?php wp_enqueue_script( 'smartsuppLiveChatPluginAdminScript', esc_url( $smartsuppLiveChatPluginUrl ) . '/assets/script.js', array(), Smartsupp::VERSION, true ); ?>

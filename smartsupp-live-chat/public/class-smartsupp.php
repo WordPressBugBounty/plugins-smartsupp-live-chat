@@ -10,6 +10,10 @@
  * @link      http://www.smartsupp.com
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use Smartsupp\ChatGenerator;
 
 
@@ -24,7 +28,7 @@ class Smartsupp {
 	 * @since   0.1.0
 	 * @var     string
 	 */
-	const VERSION = '3.6';
+	const VERSION = '3.11.1';
 
 	/**
 	 * Plugin slug
@@ -113,7 +117,6 @@ class Smartsupp {
 		$locale = apply_filters( 'plugin_locale', get_locale(), $domain );
 
 		load_textdomain( $domain, trailingslashit( WP_LANG_DIR ) . $domain . '/' . $domain . '-' . $locale . '.mo' );
-		load_plugin_textdomain( $domain, false, basename( plugin_dir_path( dirname(__FILE__) ) ) . '/languages/' );
 	}
 
 
@@ -147,7 +150,7 @@ class Smartsupp {
 		$code = new ChatGenerator( $chat_id );
 
 		// set cookie domain
-		$code->setCookieDomain( parse_url( get_site_url(), PHP_URL_HOST ) );
+		$code->setCookieDomain( wp_parse_url( get_site_url(), PHP_URL_HOST ) );
 
 		$dashboardName = '';
 		$userEmail     = '';
@@ -232,7 +235,7 @@ class Smartsupp {
 			$spent = 0;
 		}
 
-		$formattedSpent = sprintf( get_woocommerce_price_format(), html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, ), $spent );
+		$formattedSpent = sprintf( get_woocommerce_price_format(), html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401 ), $spent );
 
 		$code->setVariable( 'spent', __( 'Spent', 'smartsupp-live-chat' ), $formattedSpent );
 	}

@@ -2,10 +2,10 @@
 Contributors: smartsupp, marekgach, huttenbachmedard, jansvabik
 Donate link:
 Tags: Smartsupp, Livechat, Online chat, Chatbot, AI
-Requires at least: 3.0
-Tested up to: 7.1
+Requires at least: 4.7
+Tested up to: 7.2
 Requires PHP: 5.6
-Stable tag: 3.10
+Stable tag: 3.11.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,11 +98,11 @@ The Smartsupp dashboard is multilingual, offering support for: English, Češtin
 == Installation ==
 
 = Requires =
-WordPress 3.0 or higher, PHP at least 5.3.2
+WordPress 4.7 or higher, PHP 5.6 or higher
 
 = Installation instructions =
 1. Begin by installing the Smartsupp plugin in your WordPress dashboard and ensure it is activated.
-2. Log in to your Smartsupp account or create a new one through the plugin settings.
+2. Create a free Smartsupp account at https://www.smartsupp.com (or use the "Create a free account" link in the plugin settings), then log in to it in the plugin settings.
 3. Voilà! Your Smartsupp chat is now visible on your website. Sign in to the Smartsupp dashboard, and you can start engaging in real-time conversations with your website visitors.
 
 == Screenshots ==
@@ -114,6 +114,18 @@ WordPress 3.0 or higher, PHP at least 5.3.2
 5. Manage conversations on-the-go with the Smartsupp mobile app.
 
 == Changelog ==
+
+= 3.11.1 =
+* Fixed - Plugin files now refuse direct access outside WordPress
+* Fixed - Cookie domain detection uses wp_parse_url()
+* Fixed - Admin scripts and styles are versioned, so browsers load the new files after an update
+* Changed - Translations load from WordPress.org language packs; removed the redundant load_plugin_textdomain() call
+
+= 3.11 =
+* Changed - Account registration moved to the Smartsupp sign-up page; the plugin no longer creates accounts via API
+* Fixed - PHP syntax error on PHP versions older than 7.3
+* Removed - WordPress.org review banner
+* Changed - Declared supported versions: WordPress 4.7+, PHP 5.6+, tested up to WordPress 7.2
 
 = 3.10.0 =
 * Update dependencies
